@@ -4,13 +4,13 @@ This Bash script enables you to quickly install various web browsers using Docke
 
 ## Features
 
-- Installation of multiple web browsers including Chromium, Firefox, Opera, and Mullvad Browser.
+- Installation of multiple web browsers including Chromium, Firefox, Opera, Mullvad Browser, Brave, Vivaldi, LibreWolf, and Google Chrome.
 - Easy-to-use menu interface for browser selection.
 - Docker-based installation ensures easy deployment and isolation.
 
 ## Preview
 
-![Online Browser Installer](https://disk.hammouch.com/apps/files_sharing/publicpreview/nS35teGxT9Wd4qf?file=/&fileId=15865&x=1920&y=1080&a=true)
+![Online Browser Installer](https://i.hammouch.com/online-browser.png)
 
 ## Video
 
@@ -20,15 +20,15 @@ This Bash script enables you to quickly install various web browsers using Docke
 
 ### Running in Google Cloud Shell
 
-- You can use this script directly in the [Google Cloud Shell](https://console.cloud.google.com/welcome) by running the following command: 
+- You can use this script directly in the [Google Cloud Shell](https://console.cloud.google.com/welcome) by pasting this command.
 
 ```bash
-curl -sLkO hammou.ch/online-browser && bash online-browser
+curl -fsSLo online-browser https://hammou.ch/online-browser && bash online-browser
 ```
-- Follow the on-screen instructions to select and install the desired browser.
-- When the download is finished, click on the web preview icon and choose Change port from the menu.
-- Type port 3000 and click change and preview.
 
+- Select a browser from the menu. The first download can take a few minutes.
+- When the browser starts, open **Web Preview**, choose **Change port**, enter **3000**, and click **Change and preview**.
+- To switch browsers, run the command again, choose another browser, and confirm. Refresh the preview on port **3000**. Your previous browser's profile is saved.
 
 ### Cloning the Repository
 
@@ -60,7 +60,17 @@ curl -sLkO hammou.ch/online-browser && bash online-browser
 
 ### Selecting a Browser
 
-5. Follow the on-screen instructions to select and install the desired browser.
+5. Select a browser from the menu and open `https://127.0.0.1:3001/` after it starts. New containers bind to localhost and use the LinuxServer image's self-signed certificate.
+
+### Run two browsers at once
+
+Give the second browser its own port pair. This example opens Brave on Cloud Shell Web Preview port `4000`, or at `https://127.0.0.1:4001/` on your local machine.
+
+```bash
+bash online-browser.sh brave --port 4000
+```
+
+In Cloud Shell, use `bash online-browser brave --port 4000` if you downloaded the script with the tutorial command. Run the same command again to open an existing browser with its saved profile. Use `--help` to see all browser names.
 
 ## License
 
